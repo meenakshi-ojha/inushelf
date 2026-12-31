@@ -51,7 +51,7 @@ export function Header() {
             fontWeight: 800,
           }}
         >
-          <Box component="img" src="/favicon.svg" alt="" sx={{ width: 36, height: 36 }} />
+          <Box component="img" src="/rocky.png" alt="" sx={{ width: 48, height: 48 }} />
           <Box
             component="span"
             sx={{ background: brandGradient, backgroundClip: "text", color: "transparent" }}
