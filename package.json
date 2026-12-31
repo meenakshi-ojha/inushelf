@@ -1,11 +1,15 @@
 {
   "name": "inushelf",
   "private": true,
-  "workspaces": ["apps/web"],
+  "packageManager": "bun@1.5.0",
+  "workspaces": ["apps/*"],
   "scripts": {
-    "dev:web": "npm run dev -w web",
-    "dev:api": "cd apps/api && uv run python manage.py runserver 8000",
-    "contract": "cd apps/api && uv run python manage.py spectacular --file ../../packages/contract/openapi.yaml && cd ../.. && npm run types -w web",
-    "check": "npm run typecheck -w web && npm run lint -w web && npm test -w web && cd apps/api && uv run ruff check . && uv run pytest -q"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "contract": "bun run --filter api contract && bun run --filter web types",
+    "check": "turbo run typecheck lint test"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.19"
   }
 }

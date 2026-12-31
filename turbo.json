@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": {
+      "env": ["VITE_*"],
+      "passThroughEnv": ["VERCEL*"],
+      "outputs": [".output/**", ".vercel/output/**"]
+    },
+    "typecheck": {},
+    "lint": {},
+    "test": {},
+    "dev": { "cache": false, "persistent": true }
+  }
+}

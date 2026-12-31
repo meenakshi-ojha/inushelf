@@ -6,8 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
+        with: { node-version: 24 }
+      - uses: oven-sh/setup-bun@v2
       - uses: astral-sh/setup-uv@v5
-      - run: npm ci
-      - run: npm run build -w web
-      - run: npm run check
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run check

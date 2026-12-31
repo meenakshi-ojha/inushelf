@@ -8,13 +8,14 @@ Availability varies by country (the catalogue was checked for India).
 - Web: React, TypeScript, TanStack Start (SSR) and Query, Zustand, MUI with light and dark tokens
 - API: Django, Django REST Framework, drf-spectacular
 - Contract: TypeScript types generated from the OpenAPI schema
+- Monorepo: Bun workspaces and Turborepo
+- Hosting: Vercel, with Neon Postgres
 
 ## Run it
-Needs Node 24+ and [uv](https://docs.astral.sh/uv/).
+Needs Node 24+, [Bun](https://bun.sh) and [uv](https://docs.astral.sh/uv/).
 
-    npm install
+    bun install
     cd apps/api && uv run python manage.py migrate && uv run python manage.py seed && cd ../..
-    npm run dev:api   # http://localhost:8000
-    npm run dev:web   # http://localhost:3000, in a second terminal
+    bun run dev   # web on http://localhost:3000, API on http://localhost:8000
 
-`npm run check` runs types, lint and tests. `npm run contract` regenerates the API types.
+`bun run check` runs types, lint and tests. `bun run contract` regenerates the API types.
