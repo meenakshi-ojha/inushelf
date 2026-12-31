@@ -2,12 +2,16 @@
   "name": "inushelf",
   "private": true,
   "packageManager": "bun@1.3.14",
-  "workspaces": ["apps/*"],
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev dev:api",
+    "dev:api": "cd apps/api && uv run python manage.py runserver 8000",
     "build": "turbo run build",
-    "contract": "bun run --filter api contract && bun run --filter web types",
-    "check": "turbo run typecheck lint test"
+    "contract": "cd apps/api && uv run python manage.py spectacular --file ../../packages/contract/openapi.yaml && cd ../.. && bun run --filter web types",
+    "check:api": "cd apps/api && uv run ruff check . && uv run pytest -q",
+    "check": "turbo run typecheck lint test check:api"
   },
   "devDependencies": {
     "turbo": "^2.11.19"
