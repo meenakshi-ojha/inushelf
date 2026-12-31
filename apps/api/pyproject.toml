@@ -7,6 +7,7 @@ dependencies = [
     "django-cors-headers>=4.9.0",
     "djangorestframework>=3.18.3",
     "drf-spectacular>=0.30.0",
+    "psycopg[binary]>=3.3.11",
 ]
 
 [dependency-groups]
@@ -26,3 +27,6 @@ extend-exclude = ["migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.vercel.scripts]
+build = "python manage.py migrate --noinput && python manage.py seed"

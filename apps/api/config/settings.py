@@ -1,11 +1,17 @@
 import os
+import secrets
 from pathlib import Path
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
-# The fallback key is for local development only; production must set its own.
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or ("dev-only-key" if DEBUG else None)
+ON_VERCEL = "VERCEL" in os.environ
+DEBUG = os.environ.get("DJANGO_DEBUG", "0" if ON_VERCEL else "1") == "1"
+# Nothing in this API is signed (no sessions, logins or tokens), so a throwaway key is safe.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or secrets.token_urlsafe(50)
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+if ON_VERCEL:
+    ALLOWED_HOSTS.append(".vercel.app")
+WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
@@ -21,6 +27,18 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = "config.urls"
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+# Hosted deployments set DATABASE_URL (Postgres); local development and CI use SQLite.
+if url := os.environ.get("DATABASE_URL"):
+    db = urlsplit(url)
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": db.path.lstrip("/"),
+        "USER": unquote(db.username or ""),
+        "PASSWORD": unquote(db.password or ""),
+        "HOST": db.hostname,
+        "PORT": db.port or 5432,
+        "OPTIONS": dict(parse_qsl(db.query)),
+    }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 CORS_ALLOWED_ORIGINS = os.environ.get("WEB_ORIGINS", "http://localhost:3000").split(",")
