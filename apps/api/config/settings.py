@@ -42,6 +42,8 @@ if url := os.environ.get("DATABASE_URL"):
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 CORS_ALLOWED_ORIGINS = os.environ.get("WEB_ORIGINS", "http://localhost:3000").split(",")
+# The web project's Vercel addresses: inushelf.vercel.app and its suffixed variants.
+CORS_ALLOWED_ORIGIN_REGEXES = [r"^https://inushelf[a-z0-9-]*\.vercel\.app$"] if ON_VERCEL else []
 CORS_ALLOW_HEADERS = ["content-type", "x-viewer-id"]
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",

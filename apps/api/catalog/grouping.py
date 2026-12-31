@@ -13,6 +13,9 @@ SEASON = re.compile(
 def split_season(title: str) -> tuple[str, int]:
     """'Show Season 2' -> ('Show', 2). A title with no season number is season 1."""
     title = title.replace("×", " x ").strip()
+    # "(S2) Show Season 2" repeats the season in front, so read it from there.
+    if match := re.match(r"\(S(\d+)\)\s*", title, re.I):
+        return split_season(title[match.end() :])[0], int(match[1])
     if match := SEASON.search(title):
         number = next(int(group) for group in match.groups() if group)
         return title[: match.start()].strip(), number

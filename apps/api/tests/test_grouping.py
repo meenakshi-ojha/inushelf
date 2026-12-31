@@ -16,3 +16,7 @@ def test_seasons_join_and_repeated_videos_are_dropped():
     show = group_shows(shows)["show"]
     assert show["episodes"] == {(2, 1): "b", (1, 1): "a"}
     assert show["genres"] == ["Action"]
+
+
+def test_season_named_in_front():
+    assert split_season("(S2) Bofuri Season 2") == ("Bofuri", 2)
