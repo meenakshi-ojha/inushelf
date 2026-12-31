@@ -38,6 +38,8 @@ if url := os.environ.get("DATABASE_URL"):
         "HOST": db.hostname,
         "PORT": db.port or 5432,
         "OPTIONS": dict(parse_qsl(db.query)),
+        # Neon's pooled address shares connections, which server-side cursors can't use.
+        "DISABLE_SERVER_SIDE_CURSORS": True,
     }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
